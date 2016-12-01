@@ -28,10 +28,11 @@ ubuntu14.04
 
 [Golden Gate for MongoDB Adapter - v1.0](https://java.net/projects/oracledi/downloads/directory/GoldenGate/Oracle%20GoldenGate%20Adapter%20for%20MongoDB)
 
-[ORACLE11.2.0.4 wondows 64bit](http://download.csdn.net/detail/xjg/8894379)
+[ORACLE 11.2.0.4 wondows 64bit](http://download.csdn.net/detail/xjg/8894379)
 
 [Oracle GoldenGate 12.2.0.1.1 for Oracle on Windows (64 bit)](http://download.oracle.com/otn/goldengate/122011/ggs_Windows_x64_shiphome.zip)
 
+* 软件安装
 
 
 
