@@ -10,7 +10,33 @@
 
 * 测试环境准备
 
-* 测试数据准备
+windows7 64
+
+ubuntu14.04 
+
+* 正式环境准备
+
+windows server 64
+
+ubuntu14.04
+
+* 环境安装需要软件
+
+Golden Gate for Big Data Adapters - 12.2.0.1.0
+
+MongoDB Server - 3.2.6 (3 node replica set)
+
+MongoDB Java Driver - 3.2.2
+
+Golden Gate for MongoDB Adapter - v1.0
+
+ORACLE11.2.0.4
+
+Oracle GoldenGate 12.2.0.1.1 for Oracle on Windows (64 bit)
+
+
+
+
 
 
 
