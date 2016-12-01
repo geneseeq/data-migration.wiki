@@ -1,4 +1,4 @@
-### 安装准备
+## 安装准备
 
 需要准备MongoDB Server - 3.2.11安装包，包括windows版本和Ubuntu14.04版本
 
@@ -19,10 +19,8 @@ docker registry仓库上存有mongodb3.2镜像
 * docker image查看镜像id
 * docker run -p 27017:27017 <image-id>
 
-### mongodb集群部署
+## mongodb读写分离
 
-### mongodb读写分离
-
-### Reference
+## Reference
 
 none
