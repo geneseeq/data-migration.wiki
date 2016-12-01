@@ -4,7 +4,6 @@ oracle data migration to mongodb
 
 * [Introduction](Introduction)
 * [Prepare](Prepare)
-* [Installing](Installing)
 * [Examples](Examples)
 
 ## Reference
