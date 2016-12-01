@@ -8,6 +8,8 @@ oracle11.2.0.4版本安装，提供windows 64和ubuntu14.04安装说明
 
 * 点击setup.exe安装
 
+### 
+
 ### Reference
 
 [windows安装oracle](http://www.cnblogs.com/bluepoint2009/p/oracle-11g-R2-win7-64bit.html)
