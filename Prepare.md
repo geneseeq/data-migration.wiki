@@ -34,11 +34,11 @@ ubuntu14.04
 
 * 软件安装
 
-1. [oracle 11.2.0.4安装](oracle安装)
+ [oracle 11.2.0.4安装](oracle安装)
 
-2. [mongodb 3.2.11安装](mongodb安装)
+ [mongodb 3.2.11安装](mongodb安装)
 
-3. [oracle Golden Gate 12.2.0.1安装](oracle Golden Gate安装)
+ [oracle Golden Gate 12.2.0.1安装](oracle Golden Gate安装)
 
 
 
