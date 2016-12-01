@@ -42,3 +42,4 @@ ORACLE_HOME=安装目录，到BIN目录上一层目录
 
 [windows卸载oracle](http://302838282.blog.51cto.com/4830900/1020888)
 
+[设置oracle环境变量](http://book.51cto.com/art/200812/104001.htm)
