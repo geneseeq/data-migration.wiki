@@ -18,9 +18,19 @@ windows下安装比较简单，解压下载包，点击setup安装即可
 
 ### Ubuntu下安装ogg for bigdata
 
+* 安装jdk1.7+（建议安装jdk1.8）
 
+* 设置jdk1.8环境变量
+
+`export JAVA_HOME=/home/jenkins/java
+export PATH=${JAVA_HOME}/bin:/home/mongoclient/mongodb-linux-x86_64-ubuntu1404-3.2.10/bin:$PATH
+export CLASSPATH=$JAVA_HOME/lib/dt.jar:$JAVA_HOME/lib/tools.jar
+`
+
+* 安装ogg for bigdata
+
+解压122011_ggs_Adapters_Linux_x64-for-bigdata.zip，然后解压tar包即可。设置ogg环境变量，执行ggsci成功，表示安装ogg for bigdata成功
 
 ## Reference
 
 [wondows下安装ogg](http://www.cnblogs.com/lanston/p/ogg_instrAndInstall.html)
-
