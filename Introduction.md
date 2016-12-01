@@ -1,2 +1,2 @@
-## Introduction
 
+原始数据来自oracle，目标数据库为mongodb。使用oracle GoldenGate for mongodb方案
