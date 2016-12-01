@@ -19,13 +19,17 @@ ORACLE_HOME=安装目录，到BIN目录上一层目录
 （1）禁用oracle全部服务，最好是所以自动服务改为手动，防止自动启动
 
 （2）删除oracle注册表
+
     运行regedit在如下路径中找到oracle相关键值，删除
+`吃饭饭`
     HKEY_LOCAL_MACHINE\SOFTWARE
     HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\services
     HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\Eventlog\Application
 
 （3）删除oracle相关物理文件
+
     oracle安装主目录，连通app全删掉。
+
     c:\Program Files\Oracle\... 此目录为inventory内容连同oracle全部删除掉。
 
 （4）删除PATH中oracle环境变量，删除oracle_home环境变量
