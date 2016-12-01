@@ -19,10 +19,10 @@ docker registry仓库上存有mongodb3.2镜像
 * docker image查看镜像id
 * docker run -p 27017:27017 <image-id>
 
-## mongodb读写分离
+## mongodb集群部署
 
 undo
 
 ## Reference
 
-none
+[mongodb读写分离方案]()
