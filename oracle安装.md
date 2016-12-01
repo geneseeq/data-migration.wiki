@@ -8,7 +8,9 @@ oracle11.2.0.4版本安装，提供windows 64和ubuntu14.04安装说明
 
 * 点击setup.exe安装
 
-### 
+### 环境变量设置-可选
+
+ORACLE_HOME=安装目录，到BIN目录上一层目录
 
 ### Reference
 
