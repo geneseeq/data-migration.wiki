@@ -22,9 +22,9 @@ windows下安装比较简单，解压下载包，点击setup安装即可
 
 * 设置jdk1.8环境变量
 
-    >  export JAVA_HOME=/home/jenkins/java
-    >  export PATH=${JAVA_HOME}/bin:/home/mongoclient/mongodb-linux-x86_64-ubuntu1404-3.2.10/bin:$PATH
-    >  export CLASSPATH=$JAVA_HOME/lib/dt.jar:$JAVA_HOME/lib/tools.jar
+    >  1. export JAVA_HOME=/home/jenkins/java
+    >  2. export PATH=${JAVA_HOME}/bin:/home/mongoclient/mongodb-linux-x86_64-ubuntu1404-3.2.10/bin:$PATH
+    >  3. export CLASSPATH=$JAVA_HOME/lib/dt.jar:$JAVA_HOME/lib/tools.jar
 
 * 安装ogg for bigdata
 
