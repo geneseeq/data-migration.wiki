@@ -20,16 +20,34 @@ windows下安装比较简单，解压下载包，点击setup安装即可
 
 * 安装jdk1.7+（建议安装jdk1.8）
 
-* 设置jdk1.8环境变量
+	 `mkdir /home/java && cd /home/java`  
+	 `tar zxvf jdk.1.8.tar.gz`  
 
-    >  1. export JAVA_HOME=/home/jenkins/java
-    >  2. export PATH=${JAVA_HOME}/bin:/home/mongoclient/mongodb-linux-x86_64-ubuntu1404-3.2.10/bin:$PATH
-    >  3. export CLASSPATH=$JAVA_HOME/lib/dt.jar:$JAVA_HOME/lib/tools.jar
+* 设置jdk1.8环境变量
+    
+     `export JAVA_HOME=/home/jenkins/java`
+     `export PATH=${JAVA_HOME}/bin:/home/mongoclient/mongodb-linux-x86_64-ubuntu1404-3.2.10/bin:$PATH`
+     `export CLASSPATH=$JAVA_HOME/lib/dt.jar:$JAVA_HOME/lib/tools.jar`
 
 * 安装ogg for bigdata
 
-解压122011_ggs_Adapters_Linux_x64-for-bigdata.zip，然后解压tar包即可。设置ogg环境变量，执行ggsci成功，表示安装ogg for bigdata成功
+	 `mkdir -p /home/ogg &&　cd /home/ogg`  
+     `unzip fbo_ggs_Linux_x64_shiphome-for-oracle.zip`  
+	 `export OGGDB=/home/ogg`
+
+* 安装MongoDB Adapter for Oracle Golden Gate到目录$OGGDB
+
+     `cd $OGGDB && mkdir mongo`  
+	 `unzip -q /u01/distr/OGG_for_mongodb_adapter_v1.0.zip -d mongo/`
+
+* 安装mongo-java-driver的jar包
+
+     `mkdir lib && cd lib`  
+	 `wget https://oss.sonatype.org/content/repositories/releases/org/mongodb/mongo-java-driver/3.2.2/mongo-java-driver-3.2.2.jar`  
+
 
 ## Reference
 
 [wondows下安装ogg](http://www.cnblogs.com/lanston/p/ogg_instrAndInstall.html)
+
+[ubuntu下安装ogg](https://www.pythian.com/blog/goldengate-12-2-big-data-adapters-part-5-mongodb/)
