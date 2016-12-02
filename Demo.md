@@ -8,25 +8,23 @@
 - 创建ogg用户
 
     `create user ogg identified by welcome1 default tablespace users temporary tablespace temp;`  
-    `grant connect, dba to ogg;`
+    `grant connect, dba to ogg;`  
     `commit;`
 
 
 - 创建测试用户
 
-    `create tablespace ggtest; -- optional step`
-    `create user ggtest identified by welcome1 default tablespace ggtest temporary tablespace temp;`
-    `grant connect, resource to ggtest;`
+    `create tablespace ggtest; -- optional step`  
+    `create user ggtest identified by welcome1 default tablespace ggtest temporary tablespace temp;`  
+    `grant connect, resource to ggtest;`  
     `commit;`
 	
     *创建表空间如果报错ORA-02199: 缺失 DATAFILE/TEMPFILE 子句，解决办法*
 
-    `show parameter db_create_file_d`  
-    `alter system set db_create_file_dest='E:\app\test\product\12.1.0\dbhome_1\oradata\FJFZHB';`  
-
+    `show parameter db_create_file_d`    
+    `alter system set db_create_file_dest='E:\app\test\product\12.1.0\dbhome_1\oradata\FJFZHB';`    
 
 ### oracle测试数据准备
-
 
 - 测试表创建
 
@@ -106,7 +104,6 @@
 		(3)执行成功的话，目标端机器会有/home/ogg/dirdat/initld文件
 
 - 新增extract进程
-- 
 	
 		为测试的表添加表级附加日志
 		dblogin userid ogg@orcl,password AACAAAAAAAAAAAIARIXFKCQBMFIGFARA,BLOWFISH,ENCRYPTKEY DEFAULT
