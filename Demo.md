@@ -1,26 +1,25 @@
 ## 准备
 
 
-
 - oracle用户准备
   
  ##### 创建ogg用户
 
-   `create user ogg identified by welcome1 default tablespace users temporary tablespace temp;`  
-   `grant connect, dba to ogg;`
+   `create user ogg identified by welcome1 default tablespace users temporary tablespace temp;`    
+   `grant connect, dba to ogg;`  
    `commit;`
 
  ##### 创建测试用户
 
-   `create tablespace ggtest; -- optional step`
-   `create user ggtest identified by welcome1 default tablespace ggtest temporary tablespace temp;`
-   `grant connect, resource to ggtest;`
+   `create tablespace ggtest; -- optional step`  
+   `create user ggtest identified by welcome1 default tablespace ggtest temporary tablespace temp;`  
+   `grant connect, resource to ggtest;`  
    `commit;`
 	
    *创建表空间如果报错ORA-02199: 缺失 DATAFILE/TEMPFILE 子句，解决办法*
 
-   `show parameter db_create_file_d`  
-   `alter system set db_create_file_dest='E:\app\test\product\12.1.0\dbhome_1\oradata\FJFZHB';`  
+   `show parameter db_create_file_d`    
+   `alter system set db_create_file_dest='E:\app\test\product\12.1.0\dbhome_1\oradata\FJFZHB';`    
 
 - oracle测试数据准备
 
@@ -45,6 +44,7 @@
    `SELECT supplemental_log_data_min, force_logging FROM v$database;`
 
 ## example
+
 
 测试需要两台机器，源端安装oracle和ogg for oracle，目标端安装mongodb和ogg for bigdata
 
