@@ -1,15 +1,14 @@
 ## 准备
 
-
 - oracle用户准备
   
- ##### 创建ogg用户
+##### 创建ogg用户
 
    `create user ogg identified by welcome1 default tablespace users temporary tablespace temp;`    
    `grant connect, dba to ogg;`  
    `commit;`
 
- ##### 创建测试用户
+##### 创建测试用户
 
    `create tablespace ggtest; -- optional step`  
    `create user ggtest identified by welcome1 default tablespace ggtest temporary tablespace temp;`  
@@ -23,11 +22,11 @@
 
 - oracle测试数据准备
 
- ##### 测试表创建
+##### 测试表创建
 
    `create table TEST ( id varchar(10) not null,username varchar(20) default '' not null , contents varchar(150)default '' not null , primary key (id) ) ;`
 
- ##### 测试数据
+##### 测试数据
 
    `insert into TEST values('10011','test','jkjjk');`  
    `update TEST set contents='update' where id='10011';`  
