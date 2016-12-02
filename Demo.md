@@ -3,8 +3,7 @@
 
 
 ###oracle用户准备
-  
- 	
+   	
 
 - 创建ogg用户
 
@@ -20,7 +19,7 @@
     `grant connect, resource to ggtest;`
     `commit;`
 	
-	*创建表空间如果报错ORA-02199: 缺失 DATAFILE/TEMPFILE 子句，解决办法*
+    *创建表空间如果报错ORA-02199: 缺失 DATAFILE/TEMPFILE 子句，解决办法*
 
     `show parameter db_create_file_d`  
     `alter system set db_create_file_dest='E:\app\test\product\12.1.0\dbhome_1\oradata\FJFZHB';`  
@@ -37,7 +36,7 @@
 
     `insert into TEST values('10011','test','jkjjk');`  
     `update TEST set contents='update' where id='10011';`  
-	`delete from ggtest.gys where id='10021';`
+    `delete from ggtest.gys where id='10021';`
 
 ### oracle archivelog
 
@@ -106,6 +105,147 @@
 		extract.exe paramfile dirprm/ini_ext.prm reportfile dirrpt/ini_ext.rpt
 		(3)执行成功的话，目标端机器会有/home/ogg/dirdat/initld文件
 
+- 新增extract进程
+- 
+	
+		为测试的表添加表级附加日志
+		dblogin userid ogg@orcl,password AACAAAAAAAAAAAIARIXFKCQBMFIGFARA,BLOWFISH,ENCRYPTKEY DEFAULT
+		add trandata ggtest.*
+		[oracle@sandbox oggora]$ ggsci
+		 
+		Oracle GoldenGate Command Interpreter for Oracle
+		Version 12.2.0.1.1 OGGCORE_12.2.0.1.0_PLATFORMS_151211.1401_FBO
+		Linux, x64, 64bit (optimized), Oracle 12c on Dec 12 2015 02:56:48
+		Operating system character set identified as UTF-8.
+		 
+		Copyright (C) 1995, 2015, Oracle and/or its affiliates. All rights reserved. 
+		 
+		GGSCI (sandbox.localdomain) 1> edit params ggext
+		extract ggext
+		userid ogg@orcl,password AACAAAAAAAAAAAIARIXFKCQBMFIGFARA, BLOWFISH, ENCRYPTKEY DEFAULT
+		--RMTHOSTOPTIONS
+		RMTHOST <target-ip>, MGRPORT <target-mgrport>
+		RMTFILE /home/ogg/dirdat/or, MEGABYTES 2, PURGE
+		DDL include objname ggtest.*
+		-- SOURCECATALOG orcl
+		TABLE ggtest.*;
+		 
+		GGSCI (sandbox.localdomain) 2> dblogin userid ogg@orcl,password AACAAAAAAAAAAAIARIXFKCQBMFIGFARA, BLOWFISH, ENCRYPTKEY DEFAULT
+		Successfully logged into database.
+		 
+		GGSCI (sandbox.localdomain as ogg@orcl) 3> register extract GGEXT database
+		 
+		2016-02-16 15:37:21  INFO    OGG-02003  Extract GGEXT successfully registered with database at SCN 17151616.
+		 
+		GGSCI (sandbox.localdomain as ogg@orcl) 4> add extract ggext, INTEGRATED TRANLOG, BEGIN NOW
+		EXTRACT (Integrated) added.
+		
+		GGSCI (sandbox.localdomain as ogg@orcl) 4>start ggext
+
+
+### 目标端操作
+
+- 启动mgr进程
+ 
+		>create subdirs
+		>edit params mgr
+		PORT 7000
+		>start manager
+
+- 配置mongodb
+
+		cd /home/ogg/dirprm
+		内容为：
+
+		gg.handlerlist=mongodb		
+		gg.handler.mongodb.type=oracle.goldengate.delivery.handler.mongodb.MongoDBHandler
+		gg.handler.mongodb.clientURI=mongodb://localhost:27017/
+		#gg.handler.mongodb.clientURI=mongodb://ogg:ogg@localhost:27017/?authSource=admin&authMechanism=SCRAM-SH		
+		gg.handler.mongodb.mode=tx
+		goldengate.userexit.timestamp=utc
+		goldengate.userexit.writers=javawriter
+		javawriter.stats.display=TRUE
+		javawriter.stats.full=TRUE
+		gg.log=log4j
+		gg.log.level=DEBUG
+		gg.report.time=30sec
+		##CHANGE THE PATH BELOW
+		gg.classpath=/home/ogg/mongo/lib/mongo-java-driver-3.2.2.jar:/home/ogg/mongo/bin/ogg-mongodb-adapter-1.0.jar:
+		javawriter.bootoptions=-Xmx512m -Xms32m -Djava.class.path=ggjava/ggjava.jar:
+
+- 解析初始化表结构和数据
+
+		(1)配置irmong.prm
+
+		cat /home/ogg/dirprm/irmongo.prm
+		-- Initial load
+		SPECIALRUN
+		END RUNTIME
+		EXTFILE dirdat/initld
+		TARGETDB LIBFILE libggjava.so SET property=dirprm/mongo.props
+		REPORTCOUNT EVERY 1 MINUTES, RATE
+		GROUPTRANSOPS 10000
+		MAP ggtest.*, TARGET ggtest.*;
+
+		(2)执行命令，解析数据
+		./replicat paramfile dirprm/irmongo.prm reportfile dirrpt/irmongo.rpt
+	
+		(3)导入成功，可以进入mongodb查看导入数据
+		root@iZuf64p0ug077ml3ockroiZ:/home/ogg# mongo
+		MongoDB shell version: 3.2.10
+		connecting to: test
+		Server has startup warnings:
+		2016-11-15T09:20:43.469+0000 I CONTROL  [initandlisten]
+		2016-11-15T09:20:43.469+0000 I CONTROL  [initandlisten] ** WARNING: /sys/kernel/mm/transparent_hugepage/enabled is 'always'.
+		2016-11-15T09:20:43.469+0000 I CONTROL  [initandlisten] **        We suggest setting it to 'never'
+		2016-11-15T09:20:43.469+0000 I CONTROL  [initandlisten]
+		2016-11-15T09:20:43.469+0000 I CONTROL  [initandlisten] ** WARNING: /sys/kernel/mm/transparent_hugepage/defrag is 'always'.
+		2016-11-15T09:20:43.469+0000 I CONTROL  [initandlisten] **        We suggest setting it to 'never'
+		2016-11-15T09:20:43.470+0000 I CONTROL  [initandlisten]
+		> show dbs
+		GGTEST    0.000GB
+		QASOURCE  0.000GB
+		admin     0.000GB
+		local     0.000GB
+		petshop   0.000GB
+		petshot   0.000GB
+		test      0.000GB
+		> use GGTEST
+		switched to db GGTEST
+		> show collections
+		GYS
+		TEST
+		> use.GYS.find()
+		2016-12-02T13:36:42.581+0800 E QUERY    [thread1] ReferenceError: use is not defined :
+		@(shell):1:1
+		> db.GYS.find()
+		{ "_id" : ObjectId("583fa72102510b49751e0ebe"), "USERNAME" : "test05", "ID" : "10015", "CONTENTS" : "jkjjk05" }
+		{ "_id" : ObjectId("583fa72102510b49751e0ebf"), "USERNAME" : "test06", "ID" : "10016", "CONTENTS" : "jkjjk06" }
+		{ "_id" : ObjectId("583fa72102510b49751e0ec0"), "USERNAME" : "test07", "ID" : "10017", "CONTENTS" : "jkjjk07" }
+
+- 启动replicat进程
+
+		replicat进程是来解析extract进程投递过来的文件
+		GGSCI (sandbox.localdomain) 7> add replicat rmongo, exttrail dirdat/or
+
+		REPLICAT added.
+		GGSCI (sandbox.localdomain) 8> start replicat rmongo
+
+		Sending START request to MANAGER ...
+		REPLICAT RMONGO starting
+		 
+		GGSCI (sandbox.localdomain) 9> info rmongo
+		 
+		REPLICAT   RMONGO    Last Started 2016-09-01 14:45   Status RUNNING
+		Checkpoint Lag       00:00:00 (updated 00:00:00 ago)
+		Process ID           8994
+		Log Read Checkpoint  File dirdat/or000000000
+		                     First Record  RBA 0
+
+## 测试
+
+执行INSERT,DELETE.UPDATE,CREATE TABLE等动作测试数据是否实时迁移成功
+
 
 ## 说明
 
@@ -124,19 +264,19 @@
     `sqlplus "/as sysdba" --系统用户连接oracle`  
     `show parameter db_recovery; --如果TYEP为string，VALUE为空，只需手工删除归档日志即可，否则需要使用RMAN命令删除`  
     `切换rman命令，使用sys/passwd登录`  
-	`手动删除E:\app\Administrator\fast_recovery_area\orcl\ARCHIVELOG下文件`  
+    `手动删除E:\app\Administrator\fast_recovery_area\orcl\ARCHIVELOG下文件`  
     `输入crosscheck archivelog all;检验一次`
     `delete expired archivelog all `
 
 - 删除oracle用户
 
-	`sqlplus "/as sysdba`  
+    `sqlplus "/as sysdba`  
     `drop user test cascade;`  
 
 - 删除oracle表和表空间
 
-	`sqlplus "/as sysdba`  
-	`DROP TABLESPACE tablespace_name INCLUDING CONTENTS AND DATAFILES;` 
+    `sqlplus "/as sysdba`  
+    `DROP TABLESPACE tablespace_name INCLUDING CONTENTS AND DATAFILES;` 
 
 
 ## Reference
@@ -145,4 +285,8 @@
 
 [ubuntu下安装ogg](https://www.pythian.com/blog/goldengate-12-2-big-data-adapters-part-5-mongodb/)
 
-[ogg使用教程](https://www.pythian.com/blog/goldengate-12-2-big-data-adapters-part-1-hdfs/)
+[ogg使用教程1](https://www.pythian.com/blog/goldengate-12-2-big-data-adapters-part-1-hdfs/)
+
+[ogg使用教程2](https://www.pythian.com/blog/goldengate-12-2-big-data-adapters-part-5-mongodb/)
+
+[ogg优化方案](http://www.cnblogs.com/ivictor/p/4747887.html)
