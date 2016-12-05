@@ -5,4 +5,4 @@ This section describes the table mapping from the LIMS Oracle database, to the M
 
 The following diagram shows the relationship between the MongoDB documents related to patient medical records, and their corresponding Oracle tables and columns.
 
-![Patient Medical Records - Oracle to MongoDB Mapping](../../blob/master/patient_medical_records_conversion.png)
+![Patient Medical Records - Oracle to MongoDB Mapping](../blob/master/patient_medical_records_conversion.png)
