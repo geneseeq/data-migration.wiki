@@ -5,4 +5,4 @@ This section describes the table mapping from the LIMS Oracle database, to the M
 
 The following diagram shows the relationship between the MongoDB documents related to patient medical records, and their corresponding Oracle tables and columns.
 
-<img src="https://github.com/geneseeq/data-migration/blob/master/patient_medical_records_conversion.png" width="500">
+![Patient Medical Records Data Translation Table](https://github.com/geneseeq/data-migration/blob/master/Table%20Mapping/patient_records_data_translation.jpg)>
