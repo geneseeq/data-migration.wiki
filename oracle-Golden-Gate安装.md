@@ -32,7 +32,7 @@ windows下安装比较简单，解压下载包，点击setup安装即可
 * 安装ogg for bigdata
 
 	 `mkdir -p /home/ogg &&　cd /home/ogg`  
-     `unzip fbo_ggs_Linux_x64_shiphome-for-oracle.zip`  
+     `unzip 122011_ggs_Adapters_Linux_x64-for-bigdata.zip`  
 	 `export OGGDB=/home/ogg`
 
 * 安装MongoDB Adapter for Oracle Golden Gate到目录$OGGDB
