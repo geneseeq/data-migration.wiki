@@ -143,8 +143,9 @@
 ### 目标端操作
 
 - 启动mgr进程
-                
-                cd $OGGHOME &&　./ggsci
+
+cd $OGGHOME &&　./ggsci
+                 
 		>create subdirs
 		>edit params mgr
 		PORT 7000
