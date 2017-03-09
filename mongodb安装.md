@@ -15,9 +15,9 @@
 ### docker安装mongodb
 
 docker registry仓库上存有mongodb3.2镜像
-* docker pull <ip>:<port>/mongodb:3.2
+* docker pull $ip:$port/mongodb:3.2
 * docker image查看镜像id
-* docker run -p 27017:27017 <image-id>
+* docker run -p 27017:27017 $image-id
 
 ## mongodb集群部署
 
