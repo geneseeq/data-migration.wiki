@@ -2,7 +2,7 @@
 
 
 
-###oracle用户准备
+### oracle用户准备
    	
 
 - 创建ogg用户
@@ -44,16 +44,19 @@
     `shutdown immediate; --关闭数据库`  
     `startup mount; --启动数据库到mount状态`  
     `alter database archivelog; --启用归档模式`  
-    `alter database open;alter database add supplemental log data;alter database force logging; --ogg需要`  
+    `alter database open;`
+    `alter database add supplemental log data;`
+    `alter database force logging; --ogg需要`  
     `archive log list; --查看修改的归档模式`  
     `SELECT supplemental_log_data_min, force_logging FROM v$database;`
 
 ## example
 
-测试需要两台机器，源端安装oracle和ogg for oracle，目标端安装mongodb和ogg for bigdata
+测试需要两台机器，源端windows（192.168.0.57）安装oracle和ogg for oracle，目标端ubuntu14.04（192.168.0.61）安装mongodb和ogg for bigdata
 
 ### 源端操作
 
+源端地址：F:\app\Administrator\product\12.1.2\oggcore
 
 - 启动mgr进程
 
@@ -66,42 +69,43 @@
 		
 		Copyright (C) 1995, 2015, Oracle and/or its affiliates. All rights reserved.
 		
-		GGSCI (WIN-0IRTKRANCQ1) 2> encrypt password welcome1 BLOWFISH ENCRYPTKEY DEFAULT
+		GGSCI (WIN-0IRTKRANCQ1) 1> encrypt password welcome1 BLOWFISH ENCRYPTKEY DEFAULT
 		
 		Using Blowfish encryption with DEFAULT key.
 		Encrypted password:  AACAAAAAAAAAAAIARIXFKCQBMFIGFARA
 		Algorithm used:  BLOWFISH
 
-		GGSCI (WIN-0IRTKRANCQ1) 1> edit params mgr
-		
+		GGSCI (WIN-0IRTKRANCQ1) 2> edit params mgr
+		内容为：
 		PORT 7829
 		userid ogg@orcl,password AACAAAAAAAAAAAIARIXFKCQBMFIGFARA, BLOWFISH, ENCRYPTKEY DEFAULT
 		purgeoldextracts F:\app\Administrator\product\12.1.2\oggcore_1\dirdat\*, usecheckpoints
+
+		GGSCI (WIN-0IRTKRANCQ1) 3> start mgr
+		Manager started.
 		
-		GGSCI (WIN-0IRTKRANCQ1) 3> info mgr
-		
+		GGSCI (WIN-0IRTKRANCQ1) 4> info mgr
 		Manager is running (IP port WIN-0IRTKRANCQ1.7829, Process ID 20536).
-		
-		GGSCI (WIN-0IRTKRANCQ1) 4> start mgr
-		MGR is already running.
 		
 		GGSCI (WIN-0IRTKRANCQ1) 5>
 
 
 - 投递初始化表结构和数据
 	
-		(1)编辑ini_ext.prm文件，内容为：
+		(1)在F:\app\Administrator\product\12.1.2\oggcore_1\dirprm目录下编辑ini_ext.prm文件，内容为：
 
 		SOURCEISTABLE
 		userid ogg@orcl,password AACAAAAAAAAAAAIARIXFKCQBMFIGFARA, BLOWFISH, ENCRYPTKEY DEFAULT
 		--RMTHOSTOPTIONS
-		RMTHOST <target-host>, MGRPORT <target-mgr>
-		RMTFILE /home/ogg/dirdat/initld, MEGABYTES 2, PURGE
+		RMTHOST 192.168.0.61, MGRPORT 7000 #需要目标端mgr启动，否则投递失败
+		RMTFILE /home/geneseeq/ogg/dirdat/initld, MEGABYTES 2, PURGE
 		--DDL include objname ggtest.*
 		TABLE ggtest.*;
+
 		(2)执行投递动作，此动作执行之前，需要启动目标端mgr
 		extract.exe paramfile dirprm/ini_ext.prm reportfile dirrpt/ini_ext.rpt
-		(3)执行成功的话，目标端机器会有/home/ogg/dirdat/initld文件
+
+		(3)执行成功的话，目标端机器会有/home/geneseeq/ogg/dirdat/initld文件
 
 - 新增extract进程
 	
@@ -142,6 +146,8 @@
 
 ### 目标端操作
 
+目标端路径：/home/geneseeq/ogg
+
 - 启动mgr进程
 
 cd $OGGHOME &&　./ggsci
@@ -153,12 +159,11 @@ cd $OGGHOME &&　./ggsci
 
 - 配置mongodb
 
-		cd /home/ogg/dirprm
+		cat /home/geneseeq/ogg/dirprm/mongo.props
 		内容为：
-
 		gg.handlerlist=mongodb		
 		gg.handler.mongodb.type=oracle.goldengate.delivery.handler.mongodb.MongoDBHandler
-		gg.handler.mongodb.clientURI=mongodb://localhost:27017/
+		gg.handler.mongodb.clientURI=mongodb://localhost:27017/ #使用的mongodb数据库
 		#gg.handler.mongodb.clientURI=mongodb://ogg:ogg@localhost:27017/?authSource=admin&authMechanism=SCRAM-SH		
 		gg.handler.mongodb.mode=tx
 		goldengate.userexit.timestamp=utc
@@ -176,7 +181,7 @@ cd $OGGHOME &&　./ggsci
 
 		(1)配置irmong.prm
 
-		cat /home/ogg/dirprm/irmongo.prm
+		cat /home/geneseeq/ogg/dirprm/irmongo.prm
 		-- Initial load
 		SPECIALRUN
 		END RUNTIME
