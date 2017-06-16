@@ -1,6 +1,6 @@
 ## 实时迁移方案
 
-
+![方案设计图](https://github.com/geneseeq/data-migration/blob/master/Table%20Mapping/%E5%9B%BE%E7%89%871.png)
 
 ## 测试环境准备
 
