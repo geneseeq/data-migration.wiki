@@ -228,6 +228,18 @@ cd $OGGHOME &&　./ggsci
 		{ "_id" : ObjectId("583fa72102510b49751e0ec0"), "USERNAME" : "test07", "ID" : "10017", "CONTENTS" : "jkjjk07" }
 
 - 启动replicat进程
+                
+                配置rmongo.prm，其内容为:
+                
+                `REPLICAT rmongo`
+                `-- Trail file for this example is located in "AdapterExamples/trail" directory`
+                `-- Command to add REPLICAT`
+                `-- add replicat rmongo, exttrail AdapterExamples/trail/tr`
+                `TARGETDB LIBFILE libggjava.so SET property=dirprm/mongo.props`
+                `REPORTCOUNT EVERY 1 MINUTES, RATE`
+                `GROUPTRANSOPS 10000`
+                `#SOURCECATALOG ORCL` #这个一定要注释掉，否则会报OGG-02649错误
+                `MAP GENESEEQ.*, TARGET GENESEEQ.*;`
 
 		replicat进程是来解析extract进程投递过来的文件
 		GGSCI (sandbox.localdomain) 7> add replicat rmongo, exttrail dirdat/or
