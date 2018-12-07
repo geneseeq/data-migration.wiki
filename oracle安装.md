@@ -16,6 +16,10 @@ ORACLE_HOME=安装目录，到BIN目录上一层目录
 
 * 手动卸载
 
+（0）运行cmd → net stop OracleMTSRecoveryService
+
+sc delete OracleMTSRecoveryService
+
 （1）禁用oracle全部服务，最好是所有自动服务改为手动，防止自动启动
 
 （2）删除oracle注册表
